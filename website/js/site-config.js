@@ -17,10 +17,9 @@ document.addEventListener("DOMContentLoaded", function () {
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
     else { a.href = mail + "?subject=" + encodeURIComponent(a.getAttribute("data-subject") || "Engerman Solutions"); }
   });
-  // Navigation — one source of truth, every page. The founders' lane starts with the Budget Framework; the nonprofit
-  // lane keeps "Try it first". Pages whose markup already carries the tab and the button are left as they are.
+  // Navigation — one source of truth, every page: the Budget Framework tab before "For Founders", and "Try it first"
+  // as the main button. Pages whose markup already carries them are left as they are.
   var logo = document.querySelector(".nav .nav__logo"), root = logo ? (logo.getAttribute("href") || "").replace(/index\.html$/, "") : "";
-  var npLane = /(nonprofits|try-it-first|setup-questionnaire)(\.html)?\/?$/.test(location.pathname);
   var navList = document.querySelector(".nav__links");
   if (navList) {
     var foundersTab = navList.querySelector('a[href$="pages/founders.html"]');
@@ -31,13 +30,9 @@ document.addEventListener("DOMContentLoaded", function () {
       li.appendChild(tab); navList.insertBefore(li, foundersTab.parentNode);
     }
     var cta = navList.querySelector(".nav__cta");
-    if (cta) {
-      if (npLane) { cta.href = root + "forms/try-it-first.html#nonprofits"; cta.textContent = "Try it first"; }
-      else { cta.href = root + "pages/budget-framework.html#start"; cta.textContent = "Start with your blueprint"; }
-    }
+    if (cta) { cta.href = root + "forms/try-it-first.html"; cta.textContent = "Try it first"; }
   }
-  if (!npLane) document.querySelectorAll('main a.btn[href$="forms/try-it-first.html"]').forEach(function (a) { a.href = root + "pages/budget-framework.html#start"; a.textContent = "Start with your blueprint"; });
-  document.querySelectorAll('.footer__col a[href$="forms/try-it-first.html"]').forEach(function (a) { a.href = root + "forms/try-it-first.html#nonprofits"; a.textContent = "Try it first — nonprofits"; });
+  document.querySelectorAll('.footer__col a[href*="forms/try-it-first.html"]').forEach(function (a) { a.href = root + "forms/try-it-first.html"; a.textContent = "Try it first"; });
   var footFounders = document.querySelector('.footer__col a[href$="pages/founders.html"]');
   if (footFounders && !document.querySelector('.footer__col a[href$="pages/budget-framework.html"]')) {
     var fli = document.createElement("li"), fa = document.createElement("a");
